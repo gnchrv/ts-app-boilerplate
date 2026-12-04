@@ -1,10 +1,13 @@
+// Import the module to work with environment variables
+import 'dotenv/config'
+
 /**
  * Composes a greeting message
  * @param name A name of a person to greet
  * @returns A greeting message
  */
 function greeting(name: string) {
-    return `Hello ${name}`
+    return `Hello, ${name}, from port ${process.env.PORT ?? `0000`}`
 }
 
 // Create a name of a person
