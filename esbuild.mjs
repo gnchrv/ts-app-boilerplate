@@ -14,7 +14,7 @@ const options = {
     sourcemap: true,
 
     // A target environment (esbuild doesn’t support this option specified in tsconfig.json)
-    target: 'node20',
+    target: 'node24',
 
     // Adjust the output to the node-friendly environment
     platform: 'node',
