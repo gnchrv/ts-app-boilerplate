@@ -32,7 +32,7 @@ const options = {
 /* Define which file to serve (aka run after each build). Allow to be passed as a CLI argument: it will be the fourth one in the script `node esbuild.mjs watch %file-to-serve%` */
 const fileToServe = process.argv[3] ?? 'dist/index.js'
 
-// The augumented list of options that enables serving the result
+// The augmented list of options that enables serving the result
 const servingOptions = {
 
     // Include all the basic options
@@ -51,15 +51,27 @@ const configs = {
     // The default one. Builds right away
     'build': () => esbuild.build(options),
 
-    // The watching one. Set the context first and starts the watchg process later
+    // The watching one. Sets the context first and starts the watch process later
     'watch': () => esbuild.context(servingOptions).then(r => r.watch())
 }
 
-/* 
-Run the config. A command of the type `node esbuild.js watch` should be used. The third element of the command will be treated as a config name
+// Get the build type specified in the CLI command
+const type = process.argv[2]
+
+// Check whether the specified build type is valid. Use `Object.hasOwn()` to exclude built-in properties such as `toString`
+if (!Object.hasOwn(configs, type)) {
+
+    // Do not use `throw new Error`, as this would print a stack trace
+    console.error(`Unknown build type '${type}'. Use one of these: ${
+        Object.keys(configs).join(', ')
+    }`)
+    process.exit(1)
+}
+
+/*
+Run the config. A command of the type `node esbuild.mjs watch` should be used. The third element of the command will be treated as a config name
 */
-await configs[process.argv[2]]()
-    .catch(e => {
-        console.error(e)
-        process.exit(1)
-    })
+await configs[type]().catch((e) => {
+    console.error(e)
+    process.exit(1)
+})
