@@ -8,4 +8,4 @@ declare global {
 }
 
 // Convert the file into a module by adding an empty export statement
-export { }
+export {}
