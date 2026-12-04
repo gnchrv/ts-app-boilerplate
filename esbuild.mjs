@@ -38,8 +38,11 @@ const servingOptions = {
     // Include all the basic options
     ...options,
 
-    // Run the module after it’s built
-    plugins: [serve({ main: fileToServe })]
+    // Run the module after it’s built. Enable source maps
+    plugins: [serve({
+        main: fileToServe,
+        execArgv: ['--enable-source-maps']
+    })]
 }
 
 // Different types of builds
